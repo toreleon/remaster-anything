@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "remaster-anything"
+version = "0.1.0"
+description = "Author and verify a dance-floor material against calibrated game references."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "Pillow>=11.3,<14"]
+
+[project.scripts]
+remaster = "remaster_anything.__main__:main"
+
+[tool.setuptools]
+packages = ["remaster_anything"]

@@ -1,0 +1,196 @@
+{
+  "project": "Remaster Anything",
+  "recipe": "recipes/audition-ballroom.json",
+  "material": "Nocturne Inlay",
+  "mode": "offline_reference_frames",
+  "build_key": "530dfd5ab02bbbc0dbe6783fbaf19037386a94c8bc16493b3e2511cab9da9b4b",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0"
+  },
+  "verification": {
+    "unit_tests_passed": 4,
+    "fresh_offline_rebuild": {
+      "identical_files": 18,
+      "report_included": true,
+      "all_files_byte_identical": true
+    },
+    "atlas": {
+      "observed_disk_texels": 748941,
+      "disk_texels": 823592
+    },
+    "cameras": {
+      "wide": {
+        "width": 1024,
+        "height": 768,
+        "changed_pixels": 163496,
+        "mask_pixels": 163546,
+        "unmasked_changed_pixels": 0,
+        "protected_changed_pixels": 0,
+        "reference_sha256": "c93bea59150c02cf46a38f20d14afad5358e7e0edfe5d386f8f8c7551edda7ca",
+        "reference_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/349720/ss_55697f3001f7fefdd132fa4613dcecf4e753f295.1920x1080.jpg?t=1696075887"
+      },
+      "close": {
+        "width": 1024,
+        "height": 768,
+        "changed_pixels": 190020,
+        "mask_pixels": 190165,
+        "unmasked_changed_pixels": 0,
+        "protected_changed_pixels": 0,
+        "reference_sha256": "372f18e2c078df5ba9e646aa61d89a0d0a36ec810655287894c17145d53ab726",
+        "reference_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/349720/ss_7df08676bd80549c0e6c770f2faafb716cde4aaf.1920x1080.jpg?t=1696075887"
+      }
+    }
+  },
+  "exports": {
+    "rea": {
+      "package": "rea-agents",
+      "version": "7.0.0",
+      "files": {
+        "floor.glb": {
+          "sha256": "0d9107594d899797d65e3162da5da3967fdd083e4baeffe47eba10396a3ce4c6",
+          "evidence_id": "ev_f97432c517ec4b50f0a1ded75858f2fe83b05f7dc315f2d2e70cc0d939ffadb8",
+          "extent_check": "consistent",
+          "asset_version": "2.0",
+          "external_images": 0
+        },
+        "floor-color.dds": {
+          "sha256": "f1c612c2d58a5aafdda0cd29952e529598c6a9f19dc20549d5a83b88cd10b53f",
+          "evidence_id": "ev_6db4dd760f5b3cf77a40ef104fd16e71694ec01482ea303d70b604b2fb82a815",
+          "extent_check": "consistent",
+          "width": 1024,
+          "height": 1024,
+          "four_cc": "DXT1",
+          "pitch_or_linear_size": 524288,
+          "mip_map_count": 11,
+          "payload_bytes": 699064,
+          "expected_payload_bytes": 699064
+        }
+      }
+    },
+    "khronos_gltf_validator": {
+      "version": "2.0.0-dev.3.10",
+      "errors": 0,
+      "warnings": 0,
+      "triangles": 128,
+      "vertices": 129
+    },
+    "blender_import": {
+      "version": "4.3.2",
+      "triangles": 128,
+      "uv_layers": 1,
+      "materials": 1,
+      "images": 4
+    },
+    "openusd": {
+      "version": [
+        0,
+        26,
+        11
+      ],
+      "validation_messages": 0,
+      "surface": "/NocturneInlay/Surface",
+      "resolved_textures": 4
+    },
+    "dds_decode": {
+      "decoder": "Pillow",
+      "decoded_mip_sides": [
+        1024,
+        512,
+        256,
+        128,
+        64,
+        32,
+        16,
+        8,
+        4,
+        2,
+        1
+      ],
+      "top_level_payload_bytes": 524288,
+      "mean_absolute_top_level_rgb_error": 2.779
+    },
+    "studio_render": {
+      "engine": "Blender Cycles",
+      "device": "CPU",
+      "size": [
+        960,
+        640
+      ],
+      "sha256": "d6ac30fb811c97d8662c07a117daedf9ffb7adcadf0d7dea70bcc179442660a7"
+    },
+    "offline_viewer": {
+      "version": "156.0.8078.79",
+      "cameras": 2,
+      "images": [
+        [
+          1024,
+          768
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "network_disabled": true,
+      "keyboard_split": true,
+      "mobile_width": 390
+    }
+  },
+  "vtc_client": {
+    "full_client": {
+      "file": "NEW_AUDITION_FULL_6.26.zip",
+      "bytes": 13036526813,
+      "sha256": "fe00d9792943436333a54ce8a5b41af12de011a01d8f09351261bbcf67899724",
+      "zip_entries_crc_checked": 10
+    },
+    "manual_update": {
+      "file": "New_Audition_Version_6.29.exe",
+      "bytes": 58691698,
+      "sha256": "a3adfddb5c75d46c4c5ed0016f3a63f1559aac7c0346b08c186d2cc9d43ca07e"
+    },
+    "installer_inventory": {
+      "acv_archives": 428,
+      "loose_dds_files": 61
+    },
+    "executable": {
+      "name": "Audition.exe",
+      "sha256": "1dd9bec85fe2c799c802e984a520b1bff961bd08b60b7ab5804aab214e1b43a7",
+      "format": "pe32",
+      "architecture": "x86",
+      "d3dx9_43_imports": [
+        "D3DXQuaternionSlerp"
+      ]
+    },
+    "asset_reader": "https://github.com/yudopr11/ayodance-texture-tools/tree/2378d9bb300bb68e27b3a4871af4e509e27dbbf8",
+    "full_client_archive_samples": [
+      "001.acv",
+      "002.acv",
+      "003.acv",
+      "008.acv",
+      "012.acv",
+      "020.acv",
+      "026.acv",
+      "039.acv",
+      "050.acv"
+    ],
+    "full_sample_result": "The reader failed to decompress the indexes of the nine sampled archives.",
+    "update_sample": "438.acv",
+    "update_sample_result": "The reader reported an unsupported archive variant."
+  },
+  "runtime": {
+    "original_stage_binding_identified": false,
+    "game_client_playtested": false,
+    "rtx_remix_runtime_tested": false,
+    "dlss_integrated": false
+  }
+}
