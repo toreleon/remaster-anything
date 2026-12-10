@@ -1,11 +1,21 @@
 ---
 name: remaster-anything
-description: Build a physically based replacement for a circular game dance floor and verify it against calibrated reference frames. Includes a working Audition Online ballroom recipe.
+description: Extract the original Audition VTC 6.26 main lobby as an editable 3D scene, or author and verify a physically based circular floor from calibrated Audition Online reference frames.
 ---
 
-# Remaster a dance floor
+# Work with Audition stage art
 
-Run commands from the repository root. The supported subject is a flat circular floor. The Audition recipe contains two calibrated publisher frames.
+Run commands from the repository root.
+
+## Extract the VTC main lobby
+
+1. Use the Vietnamese 6.26 client’s `data/220.acv` and the pinned upstream reader listed in the README. Run `python scripts/extract_vtc_lobby.py /path/to/220.acv --reader /path/to/ayodance-texture-tools --out build/vtc-native`.
+2. Run `python -m remaster_anything export-lobby build/vtc-native --out build/main-lobby.glb`. For the exterior and sign, add `--scene dancinghall` and use `--out build/dancinghall.glb`. The default export reads all lobby models in their original positions.
+3. Check the reported scene and triangle counts, review unresolved diffuse bindings, and open the result in a glTF viewer. Keep the native RGM, DDS and their source manifest with the working files. The Dancing Hall in this archive is the plaza building. Confirm the geometry visually before identifying any other requested stage.
+
+## Remix a circular dance floor
+
+The Audition ballroom recipe contains two calibrated publisher frames.
 
 1. Select the recipe. For another stage, provide an HTTPS reference with a SHA-256 digest, its native dimensions, and four screen-space rim landmarks in **back, right, front, left** order. Mark overlapping avatars, effects and HUD. Calibrate each camera independently. The material is shared across cameras.
 2. Run `python -m remaster_anything build recipes/audition-ballroom.json --out build/ballroom`. Add `--offline` to use the verified reference cache. Use a fresh output path for changed inputs.

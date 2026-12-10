@@ -1,0 +1,151 @@
+{
+  "project": "Remaster Anything",
+  "subject": "Native main lobby and Dancing Hall exterior from Audition VTC PC",
+  "client": {
+    "publisher": "VTC Game",
+    "release": "6.26 full PC client",
+    "download_page": "https://au.vtc.vn/taigame",
+    "installer_url": "https://cdn-aupc.vtcgame.vn/Full/NEW_AUDITION_FULL_6.26.zip",
+    "installer_bytes": 13036526813,
+    "installer_sha256": "fe00d9792943436333a54ce8a5b41af12de011a01d8f09351261bbcf67899724",
+    "installer_zip_members_crc_verified": 10,
+    "installer_reader": "innoextract 1.9"
+  },
+  "archive_survey": {
+    "archives_checked_against_installer_md5": 428,
+    "indexes_read_by_pinned_reader": 47,
+    "indexes_unreadable_by_pinned_reader": 381,
+    "indexed_archive_numbers": "209–223 and 225–256",
+    "indexed_entries": 33735,
+    "reader": "https://github.com/yudopr11/ayodance-texture-tools/tree/2378d9bb300bb68e27b3a4871af4e509e27dbbf8"
+  },
+  "native": {
+    "installer_member": "app/data/220.acv",
+    "archive_bytes": 13877935,
+    "installer_member_md5": "a9a78f51668d3720fb3e504696f4fb63",
+    "archive_sha256": "085dda8cc940bd6135793495f3144f01a8a51bcaf4b3ed1a8d2bc043814ea02b",
+    "archive_entries": 292,
+    "source_directory": "model/mainlobby/lightmap_mainlobby/",
+    "all_directory_entries_extracted": 156,
+    "original_files_by_extension": {
+      ".dds": 130,
+      ".rgm": 26
+    },
+    "total_original_bytes": 12574173,
+    "native_dds_decoded": 130,
+    "all_source_rgm_parsed_through_end": true,
+    "per_file_manifest_path": "native/manifest.json",
+    "per_file_manifest_sha256": "3e116ee670691960b1accc4b7d4cf66c68a150059414c0dde46d431dc9337230",
+    "extraction_readback": {
+      "fresh_output_matches_existing_manifest": true,
+      "concurrent_extracts_passed": 2,
+      "changed_file_rejected": true,
+      "changed_file_and_manifest_rejected": true
+    }
+  },
+  "exports": {
+    "main-lobby": {
+      "glb_path": "view/main-lobby.glb",
+      "glb_bytes": 5200912,
+      "glb_sha256": "ebd29ac044389310f310246978a065d329a0864660787c8aabb188be4757523d",
+      "source_models": 26,
+      "native_vertices": 27060,
+      "triangles": 15688,
+      "embedded_diffuse_images": 63,
+      "nodes_with_secondary_uv": 21,
+      "unresolved_diffuse_by_mesh": {
+        "enter.rgm": [
+          "(no diffuse binding)"
+        ],
+        "enter_ani.rgm": [
+          "enter_ani01"
+        ],
+        "fountain_light.rgm": [
+          "(no diffuse binding)"
+        ]
+      },
+      "glb_rebuilt_byte_identical": true,
+      "blender_import": {
+        "blender": "4.3.2",
+        "input": "main-lobby.glb",
+        "mesh_objects": 26,
+        "triangles": 15688,
+        "overview_background_hidden": [
+          "background / background"
+        ],
+        "camera": "se",
+        "resolution": [
+          1000,
+          700
+        ]
+      },
+      "gltf_validator": {
+        "version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos_about_unbound_secondary_uvs": 72
+      },
+      "rea_inventory": {
+        "cli_version": "7.0.0",
+        "evidence_id": "ev_fb8b8e26c706da4bf313fb31f60fa2189c0933620c187b118ef4ba616cc49657",
+        "format": "glb"
+      },
+      "png_sha256": "521a5228f873d73e3efd8e3d610c39e255d846bafb4f4a52b5030afff9bf3f0e"
+    },
+    "dancinghall": {
+      "glb_path": "view/dancinghall.glb",
+      "glb_bytes": 262992,
+      "glb_sha256": "8f147161b05744f68f4c898612d5edaf3e2d6194f2ecf6b2cb13f1037dbedde7",
+      "source_models": 2,
+      "native_vertices": 1934,
+      "triangles": 824,
+      "embedded_diffuse_images": 7,
+      "nodes_with_secondary_uv": 2,
+      "unresolved_diffuse_by_mesh": {},
+      "glb_rebuilt_byte_identical": true,
+      "blender_import": {
+        "blender": "4.3.2",
+        "input": "dancinghall.glb",
+        "mesh_objects": 2,
+        "triangles": 824,
+        "overview_background_hidden": [],
+        "camera": "sw",
+        "resolution": [
+          1000,
+          700
+        ]
+      },
+      "gltf_validator": {
+        "version": "2.0.0-dev.3.10",
+        "errors": 0,
+        "warnings": 0,
+        "infos_about_unbound_secondary_uvs": 7
+      },
+      "rea_inventory": {
+        "cli_version": "7.0.0",
+        "evidence_id": "ev_72f9619840c8c6846c986c4776bc89c0840c3514804394101c5d60782e1eb8fe",
+        "format": "glb"
+      },
+      "png_sha256": "e6897095a6159aee36fe1795d76755945b9ea095c0ecdbe4c6e2f7fce12c6197"
+    }
+  },
+  "preview": {
+    "path": "preview.jpg",
+    "sha256": "ee5c2b363b2b4f9dff2f8144cf50ab59e25b30fe15634bee80ed4987f5b8534d"
+  },
+  "scope": {
+    "visual_identification": "Outdoor main plaza and the building with the DANCING HALL sign. The twin-staircase indoor stage from the Steam reference has not been identified in this client.",
+    "materials": "Static diffuse and opacity. The native directory retains the original baked lightmaps and animation frames. The GLBs retain secondary UVs where available.",
+    "overview": "The studio render hides the background mesh for visibility. The full GLB includes it.",
+    "client_runtime_playtested": false
+  },
+  "reproduction": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "Pillow": "13.0.0",
+    "upstream_requirements_verified": {
+      "pycryptodome": "4.2.0",
+      "py3rijndael": "0.3.3"
+    }
+  }
+}

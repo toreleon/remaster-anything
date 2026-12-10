@@ -22,7 +22,20 @@ The official VTC download page supplied the manual full client and the 6.29 upda
 
 The full installer lists **428 ACV archives** and **61 loose DDS files**. Loose DDS names include blur, button, chat, IME, popup and user-interface assets. The setup inventory did not identify a loose ballroom floor texture. The extracted 6.26 `Audition.exe` has SHA-256 `1dd9bec85fe2c799c802e984a520b1bff961bd08b60b7ab5804aab214e1b43a7`. REA identified a 32-bit x86 PE importing `D3DXQuaternionSlerp` from `d3dx9_43.dll`. This establishes a DirectX utility dependency. An actual graphics capture is needed to establish the stage’s drawing pipeline.
 
-For a read-only comparison, the published AyoDance texture reader was tried on local VTC archive copies. Its index decompression failed on nine samples from 6.26 with archive numbers 001, 002, 003, 008, 012, 020, 026, 039 and 050. It reported the 6.29 update archive `438.acv` as an unsupported variant. The floor's original material binding remains unidentified. [Reader revision](https://github.com/yudopr11/ayodance-texture-tools/tree/2378d9bb300bb68e27b3a4871af4e509e27dbbf8) · [Installer reader](https://constexpr.org/innoextract/)
+The read-only survey covered all **428 archives** in the full installer. Each extracted archive matched its installer MD5. The pinned AyoDance reader opened **47 indexes**, containing **33,735 entries**. These were archives 209 through 223 and 225 through 256. The other 381 indexes could not be read by this reader. The separate 6.29 update archive `438.acv` was also unsupported. [Reader revision](https://github.com/yudopr11/ayodance-texture-tools/tree/2378d9bb300bb68e27b3a4871af4e509e27dbbf8) · [Installer reader](https://constexpr.org/innoextract/)
+
+### Original main lobby
+
+The Vietnamese 6.26 archive `app/data/220.acv` has SHA-256 `085dda8cc940bd6135793495f3144f01a8a51bcaf4b3ed1a8d2bc043814ea02b`. Its index has 292 entries. Exactly 156 sit under `model/mainlobby/lightmap_mainlobby/`, including 26 Delight3D RGM model files and 130 DDS textures. The extraction preserves their original bytes. Every DDS decoded successfully. Each RGM was parsed through the end of its native records and contributes geometry to the full GLB. [Verification receipt](../evidence/vtc-lobby.json)
+
+| Static scene | Source models | Native vertices | Triangles | Embedded diffuse images |
+| --- | ---: | ---: | ---: | ---: |
+| Main lobby, including the Dancing Hall | 26 | 27,060 | 15,688 | 63 |
+| Dancing Hall building and sign | 2 | 1,934 | 824 | 7 |
+
+The Dancing Hall export uses `dancinghall.rgm` and `dancinghall_ani.rgm`. The building has six named diffuse maps and a lightmap. The `dancinghall_ani/` subdirectory holds nine frames of the sign. A Blender render shows the sign on a building facing the outdoor plaza. The location of the twin-staircase ballroom interior from the Steam reference remains open.
+
+Both GLBs preserve the native vertex positions, transforms, winding, normals and UVs in glTF coordinates. Twenty-one meshes have a second UV set. The previews use the available diffuse bindings. Three other plaza objects have a material group with a missing or empty binding. The included extraction manifest identifies every original file, and the export report lists the unresolved bindings by mesh. The Khronos validator reported zero errors and zero warnings for both GLBs. Blender 4.3.2 imported both with their full triangle counts. [Recorded results](../evidence/vtc-lobby.json) · [RGM format reference](https://github.com/Daylonz/RGM-Import/tree/04ea300d2735ecbb3d2b8cfd36763c22a597edc1)
 
 ## Verification
 

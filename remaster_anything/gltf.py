@@ -14,6 +14,17 @@ def png_bytes(image):
     return buffer.getvalue()
 
 
+def glb_bytes(document, binary):
+    encoded = json.dumps(document, separators=(",", ":")).encode()
+    encoded += b" " * (-len(encoded) % 4)
+    payload = bytes(binary) + b"\0" * (-len(binary) % 4)
+    return b"".join((
+        struct.pack("<4sII", b"glTF", 2, 28 + len(encoded) + len(payload)),
+        struct.pack("<I4s", len(encoded), b"JSON"), encoded,
+        struct.pack("<I4s", len(payload), b"BIN\0"), payload,
+    ))
+
+
 def write_floor(path, material, diameter, name):
     binary = bytearray()
     views = []
@@ -63,12 +74,4 @@ def write_floor(path, material, diameter, name):
            "images": images, "textures": [{"source": i, "sampler": 0} for i in range(len(images))],
            "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
            "bufferViews": views, "buffers": [{"byteLength": len(binary)}]}
-    encoded = json.dumps(doc, separators=(",", ":")).encode()
-    encoded += b" " * (-len(encoded) % 4)
-    binary.extend(b"\0" * (-len(binary) % 4))
-    with path.open("wb") as out:
-        out.write(struct.pack("<4sII", b"glTF", 2, 28 + len(encoded) + len(binary)))
-        out.write(struct.pack("<I4s", len(encoded), b"JSON"))
-        out.write(encoded)
-        out.write(struct.pack("<I4s", len(binary), b"BIN\0"))
-        out.write(binary)
+    path.write_bytes(glb_bytes(doc, binary))

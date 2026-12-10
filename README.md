@@ -1,8 +1,26 @@
 # Remaster Anything
 
-An agent skill and an offline material-authoring CLI. Its first working recipe remixes the circular dance floor in two official **Audition Online** ballroom screenshots. The new floor carries the photographed marquetry into a teal enamel compass rose, with brass inlay, a garnet border and emissive beat markers.
+An agent skill and an offline CLI for working with legacy game art. It can extract the original **Audition VTC 6.26 main lobby** and convert its geometry and textures into an editable 3D scene. A separate **Audition Online** recipe remixes the circular dance floor in two official ballroom screenshots, with brass inlay, a garnet border and emissive beat markers.
 
-The deliverables are a before/after viewer, a physically based floor asset and a legacy diffuse DDS. The current recipe has two hand-calibrated cameras. It produces an offline visual study. A game installation would also need the original stage’s material binding and a compatible runtime playtest. DLSS operates in the game's renderer and would require a separate integration.
+The ballroom recipe produces a before/after viewer, a physically based floor asset and a legacy diffuse DDS. The recipe uses two hand-calibrated cameras. A game installation would also need the original stage’s material binding and a compatible runtime playtest. DLSS operates in the game's renderer and would require a separate integration.
+
+## Open or rebuild the native VTC lobby
+
+The native asset pack includes `view/main-lobby.glb` with the plaza, fountain, buildings, trees and streetlights. Open `view/dancinghall.glb` to edit the Dancing Hall building and its sign separately. Both GLBs include their diffuse textures and can be imported into Blender. The original 26 RGM models and 130 DDS textures are in `native/model/mainlobby/lightmap_mainlobby/`. The sign identifies the exterior in the plaza. The original stage for the twin-staircase ballroom remains unidentified. [Source and verification](docs/sources.md#original-main-lobby)
+
+To reproduce the extraction, start with `data/220.acv` from the Vietnamese 6.26 client. For the manual installer, extract the outer ZIP into one directory and run `innoextract -I app/data/220.acv -d build/vtc-client /path/to/NEW_AUDITION_FULL_6.26.exe` with all nine data slices beside the executable. The following commands run from the repository root. They use the upstream ACV reader and its standalone Python dependencies.
+
+```sh
+python -m pip install -e .
+git clone https://github.com/yudopr11/ayodance-texture-tools.git build/ayodance-tools
+git -C build/ayodance-tools checkout 2378d9bb300bb68e27b3a4871af4e509e27dbbf8
+python -m pip install -r build/ayodance-tools/requirements-acv.txt
+python scripts/extract_vtc_lobby.py build/vtc-client/app/data/220.acv --reader build/ayodance-tools --out build/vtc-native
+python -m remaster_anything export-lobby build/vtc-native --out build/main-lobby.glb
+python -m remaster_anything export-lobby build/vtc-native --scene dancinghall --out build/dancinghall.glb
+```
+
+To rebuild directly from the asset pack, use its `native` directory as input to the last two commands. Extraction writes the original file paths, archive entry numbers, byte counts and SHA-256 digests to `manifest.json`. Repeating extraction verifies the existing files against freshly decoded source bytes. Each GLB export reports its triangle counts and unresolved texture names. The GLBs preserve the original UVs, including the second UV set where present. Baked lighting maps and the nine Dancing Hall sign frames are provided in the native files. The static previews display base color and opacity under studio lighting. [Recorded results](evidence/vtc-lobby.json)
 
 ## Run the Audition recipe
 
