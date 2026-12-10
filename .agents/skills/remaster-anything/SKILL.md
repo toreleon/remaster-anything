@@ -1,11 +1,17 @@
 ---
 name: remaster-anything
-description: Extract the original Audition VTC 6.26 main lobby as an editable 3D scene, or author and verify a physically based circular floor from calibrated Audition Online reference frames.
+description: Build and compare an original 3D venue remaster in Blender. Includes the Prism Hall example, the VTC main lobby archive reader, and a floor material study.
 ---
 
-# Work with Audition stage art
+# Remaster a dance venue
 
 Run commands from the repository root.
+
+## Build the original Prism Hall example
+
+1. Run `blender -b --factory-startup --python-exit-code 1 -P scripts/build_prism_hall.py -- --out build/prism-hall`. This builds the low-detail study and the remaster from a shared layout with both camera positions fixed. Use `--width 768 --samples 12` for a quick pass.
+2. Run `python scripts/make_prism_review.py build/prism-hall`. Use the divider to review the same camera in both versions. Review the dance deck, stage, entrance and exterior spacing.
+3. Verify the editable Blender file and import its GLB into a second viewer. Check the original design's materials, diffuse and normal maps, and lighting in their intended deliverable. See [Prism Hall](../../../docs/prism-hall.md) for the available files.
 
 ## Extract the VTC main lobby
 

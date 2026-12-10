@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Hall · Remaster preview</title>
+<style>
+  :root { color-scheme: dark; --split: 34%; --text: #f4f7f9; --muted: #b3beca; --line: #2c3c4d; --accent: #91e8f1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101721; color: var(--text); font: 15px/1.4 Inter, system-ui, sans-serif; }
+  main { width: min(1240px, 100% - 56px); margin: 0 auto; padding: 28px 0 36px; }
+  header, nav, .controls { display: flex; align-items: center; }
+  header { justify-content: space-between; gap: 18px; margin-bottom: 22px; }
+  h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 650; line-height: 1.11; margin: 0; letter-spacing: -.04em; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 8px; }
+  .downloads a, button { color: var(--text); font: inherit; }
+  .downloads a { padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
+  .downloads a:hover, button:hover { border-color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  nav { gap: 6px; margin-bottom: 13px; }
+  button { cursor: pointer; border: 1px solid transparent; background: transparent; border-radius: 5px; padding: 7px 12px; }
+  button[aria-pressed="true"] { color: #12212a; background: var(--accent); border-color: var(--accent); font-weight: 650; }
+  .comparison { position: relative; aspect-ratio: 16 / 9; background: #202c38; overflow: hidden; border: 1px solid var(--line);
+                border-radius: 9px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+  .comparison[hidden] { display: none; }
+  .comparison img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .after { clip-path: inset(0 0 0 var(--split)); }
+  .divider { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; background: #f4f7f9; pointer-events: none; }
+  .divider span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid;
+                  place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #f4f7f9; color: #12212a; }
+  .controls { gap: 12px; margin-top: 15px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+  input { width: 100%; min-width: 60px; accent-color: var(--accent); }
+  @media (max-width: 600px) {
+    main { width: calc(100% - 26px); padding-top: 18px; }
+    header { flex-wrap: wrap; margin-bottom: 14px; }
+    .controls { gap: 6px; }
+    .divider span { width: 25px; height: 25px; }
+  }
+</style>
+<main>
+  <header>
+    <h1>Prism Hall</h1>
+    <div class="downloads">
+      <a href="prism-hall.blend" download>Blender</a>
+      <a href="prism-hall.glb" download>GLB</a>
+    </div>
+  </header>
+  <nav aria-label="Camera views">
+    <button type="button" data-view="floor" aria-pressed="true">Dance floor</button>
+    <button type="button" data-view="exterior" aria-pressed="false">Entrance</button>
+  </nav>
+  <div class="comparison" id="floor">
+    <img alt="Low-detail dance floor and stage" src="__FLOOR_LEGACY__">
+    <img class="after" alt="Remastered dance floor and stage" src="__FLOOR_REMASTER__">
+    <div class="divider" aria-hidden="true"><span>↔</span></div>
+  </div>
+  <div class="comparison" id="exterior" hidden>
+    <img alt="Low-detail pavilion entrance" src="__EXTERIOR_LEGACY__">
+    <img class="after" alt="Remastered pavilion entrance and plaza" src="__EXTERIOR_REMASTER__">
+    <div class="divider" aria-hidden="true"><span>↔</span></div>
+  </div>
+  <div class="controls">
+    <span>Low-detail</span>
+    <input id="split" type="range" min="0" max="100" value="34" aria-label="Share of the low-detail render">
+    <span>Remastered</span>
+  </div>
+</main>
+<script>
+  const slider = document.querySelector('#split');
+  const scenes = [...document.querySelectorAll('.comparison')];
+  const buttons = [...document.querySelectorAll('nav button')];
+  const updateSplit = () => document.documentElement.style.setProperty('--split', slider.value + '%');
+  slider.addEventListener('input', updateSplit);
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const choice of buttons) choice.setAttribute('aria-pressed', choice === button);
+      for (const scene of scenes) scene.hidden = scene.id !== button.dataset.view;
+    });
+  }
+  for (const scene of scenes) {
+    const point = event => {
+      const bounds = scene.getBoundingClientRect();
+      slider.value = Math.round((event.clientX - bounds.left) / bounds.width * 100);
+      updateSplit();
+    };
+    scene.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      scene.setPointerCapture(event.pointerId);
+      point(event);
+    });
+    scene.addEventListener('pointermove', event => {
+      if (scene.hasPointerCapture(event.pointerId)) point(event);
+    });
+  }
+  updateSplit();
+</script>
+</html>

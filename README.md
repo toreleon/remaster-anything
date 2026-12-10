@@ -4,6 +4,20 @@ An agent skill and an offline CLI for working with legacy game art. It can extra
 
 The ballroom recipe produces a before/after viewer, a physically based floor asset and a legacy diffuse DDS. The recipe uses two hand-calibrated cameras. A game installation would also need the original stage’s material binding and a compatible runtime playtest. DLSS operates in the game's renderer and would require a separate integration.
 
+## Build the Prism Hall remaster
+
+Prism Hall is an original example of remastering a whole dance venue. The two versions share camera framing and blockout so the comparison shows changes to geometry, materials and lighting. The remaster includes the dance floor, stage, lounge, entrance and plaza. The modern scene adds rounded edges, stone maps, glass, emissive trim, stage lights and a thin haze volume.
+
+Run the build with Blender 4.3 or later, then assemble the offline comparison with Pillow. The Blender build uses Cycles and can render on a CPU. Start with a smaller width and sample count for layout checks.
+
+```sh
+python -m pip install -e .
+blender -b --factory-startup --python-exit-code 1 -P scripts/build_prism_hall.py -- --out build/prism-hall
+python scripts/make_prism_review.py build/prism-hall
+```
+
+Open `build/prism-hall/review.html` and drag the divider in either view. The Blender file packs its seven texture images and includes both cameras and the studio lighting. The GLB contains the architecture, furniture, landscaping, geometry and PBR maps for other DCC tools. It renders with the importing tool's lighting. See [Prism Hall](docs/prism-hall.md) for the deliverable layout and export decisions.
+
 ## Open or rebuild the native VTC lobby
 
 The native asset pack includes `view/main-lobby.glb` with the plaza, fountain, buildings, trees and streetlights. Open `view/dancinghall.glb` to edit the Dancing Hall building and its sign separately. Both GLBs include their diffuse textures and can be imported into Blender. The original 26 RGM models and 130 DDS textures are in `native/model/mainlobby/lightmap_mainlobby/`. The sign identifies the exterior in the plaza. The original stage for the twin-staircase ballroom remains unidentified. [Source and verification](docs/sources.md#original-main-lobby)
